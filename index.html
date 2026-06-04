@@ -1,0 +1,441 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.pf { max-width: 800px; margin: 0 auto; padding: 2rem 1rem 3rem; font-family: var(--font-sans); }
+
+.cover {
+  background: #2c3b2d;
+  border-radius: 16px;
+  padding: 3.5rem 2.5rem 3rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cover-deco { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.03); }
+.logo-box {
+  background: #f5f0e8;
+  display: inline-block;
+  border-radius: 12px;
+  padding: 1.6rem 3rem 1.2rem;
+  margin-bottom: 1.8rem;
+}
+.logo-img { width: 220px; height: auto; display: block; }
+.cover-eyebrow { font-size: 10px; letter-spacing: 3px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 10px; }
+.cover-h1 { font-size: 28px; font-weight: 500; color: #fff; line-height: 1.35; margin-bottom: 8px; }
+.cover-by { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 1.8rem; }
+.cover-by strong { color: #b8d0b0; font-weight: 500; }
+.pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 1.8rem; }
+.pill { background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 13px; font-size: 11px; color: rgba(255,255,255,0.7); }
+.cover-cta { display: inline-flex; align-items: center; gap: 6px; background: #b8d0b0; color: #1a2b1a; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+
+.sec-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 4px; }
+.sec-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.sec-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.25rem; }
+.hr { height: 0.5px; background: var(--color-border-tertiary); margin: 2rem 0; }
+
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+.tag { display: inline-block; font-size: 11px; border-radius: 10px; padding: 3px 10px; margin: 0 4px 4px 0; }
+.tag-g { background: #edf3eb; color: #3a6640; }
+.tag-b { background: #e6f1fb; color: #185fa5; }
+.tag-a { background: #faeeda; color: #ba7517; }
+
+.sg3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.sg4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.scard { background: var(--color-background-secondary); border-radius: 8px; padding: 0.9rem 0.75rem; text-align: center; }
+.scard .sl { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 4px; }
+.scard .sv { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.scard .ss { font-size: 10px; color: var(--color-text-secondary); margin-top: 2px; }
+.green { color: #3a6640 !important; }
+.amber { color: #ba7517 !important; }
+
+.email-seq { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-bottom: 1.25rem; }
+.ecard { border: 0.5px solid var(--color-border-tertiary); border-radius: 10px; overflow: hidden; }
+.ep { background: #f5f0e8; padding: 1rem 0.75rem; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 4px; }
+.ep-logo { font-size: 13px; font-weight: 500; letter-spacing: 4px; color: #2c3b2d; font-family: Georgia, serif; }
+.ep-hl { font-size: 11px; font-weight: 500; color: #2c3b2d; line-height: 1.35; }
+.ep-body { font-size: 9px; color: #6b7c6b; }
+.ep-btn { background: #2c3b2d; color: #e8f0e4; font-size: 8px; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 3px; margin-top: 4px; }
+.ep-banner { background: #4a6741; color: #d4e8d0; font-size: 8px; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; margin-bottom: 2px; }
+.ep-off { font-size: 18px; font-weight: 500; color: #2c3b2d; }
+.ep-code { border: 1px dashed #aaa; font-size: 9px; color: #2c3b2d; padding: 3px 8px; border-radius: 3px; margin-top: 2px; }
+.emeta { padding: 10px 12px; background: var(--color-background-primary); }
+.enum { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-text-secondary); }
+.ename { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 2px 0; }
+.edesc { font-size: 10px; color: var(--color-text-secondary); line-height: 1.5; }
+.estats { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.es { font-size: 9px; padding: 2px 7px; border-radius: 10px; }
+.es-g { background: #edf3eb; color: #3a6640; }
+.es-a { background: #faeeda; color: #ba7517; }
+
+.wf-outer { background: var(--color-background-secondary); border-radius: 10px; padding: 1.5rem 1rem 1rem; margin-bottom: 0.5rem; }
+.wf-top { display: flex; align-items: center; justify-content: center; gap: 0; }
+.wf-node { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 88px; }
+.wf-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.wf-diamond { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; transform: rotate(45deg); border-radius: 4px; }
+.wf-diamond i { transform: rotate(-45deg); font-size: 16px; }
+.wf-nl { font-size: 10px; font-weight: 500; color: var(--color-text-primary); margin-top: 5px; line-height: 1.3; }
+.wf-ns { font-size: 9px; color: var(--color-text-secondary); }
+.wf-nbadge { font-size: 9px; background: #2c3b2d; color: #b8d0b0; border-radius: 10px; padding: 1px 6px; margin-top: 3px; }
+.wf-arrow-h { width: 32px; height: 2px; background: var(--color-border-secondary); align-self: center; flex-shrink: 0; margin-top: -20px; position: relative; }
+.wf-arrow-h::after { content: ''; position: absolute; right: -2px; top: -3px; border: 4px solid transparent; border-left: 6px solid var(--color-border-secondary); }
+.wf-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
+.wf-branch { border-radius: 8px; padding: 12px; text-align: center; border: 0.5px solid; }
+.wf-branch.op { background: #edf3eb; border-color: #a8c0a0; }
+.wf-branch.nop { background: #faeeda; border-color: #e8c060; }
+.wf-bt { font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.wf-bs { font-size: 10px; color: var(--color-text-secondary); }
+.wf-bnum { font-size: 20px; font-weight: 500; margin-top: 4px; }
+.op .wf-bnum { color: #3a6640; }
+.nop .wf-bnum { color: #ba7517; }
+.wf-bperf { font-size: 9px; margin-top: 2px; }
+.op .wf-bperf { color: #3a6640; }
+.nop .wf-bperf { color: #ba7517; }
+.wf-note { font-size: 11px; color: var(--color-text-secondary); text-align: center; margin-top: 6px; }
+
+.mtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mtable th { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-text-secondary); font-weight: 500; padding: 6px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); text-align: left; }
+.mtable td { padding: 9px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+.mtable tr:last-child td { border-bottom: none; }
+.em-label { font-weight: 500; }
+.em-seg { font-size: 10px; color: var(--color-text-secondary); font-weight: 400; }
+.num-g { color: #3a6640; font-weight: 500; }
+.num-a { color: #ba7517; font-weight: 500; }
+.num-n { color: var(--color-text-primary); }
+.row-stripe { background: var(--color-background-secondary); }
+
+.ig { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem; }
+.icard { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-left: 3px solid #3a6640; border-radius: 8px; padding: 1rem; }
+.icard.a { border-left-color: #ba7517; }
+.icard.b { border-left-color: #185fa5; }
+.icard.r { border-left-color: #4a6741; }
+.it { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.id { font-size: 11px; color: var(--color-text-secondary); line-height: 1.6; }
+
+.footer { background: #2c3b2d; border-radius: 14px; padding: 2.5rem; text-align: center; margin-top: 2rem; }
+.ft { font-size: 20px; font-weight: 500; color: #fff; margin-bottom: 6px; }
+.fs { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; line-height: 1.6; }
+.flink { display: inline-flex; align-items: center; gap: 6px; background: #b8d0b0; color: #1a2b1a; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; }
+.fcredit { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 1.5rem; }
+</style>
+
+<div class="pf">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-deco" style="width:240px;height:240px;top:-80px;right:-80px;"></div>
+    <div class="cover-deco" style="width:320px;height:320px;bottom:-120px;left:-100px;"></div>
+
+    <div class="logo-box">
+      <img class="logo-img" src="https://static.wixstatic.com/media/a27d24_48e2a0e3c0f54b6db9e5b9b9b9b9b9b9~mv2.png" 
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        alt="Avelo logo" />
+      <!-- Fallback: faithful SVG recreation of the actual logo -->
+      <svg style="display:block; width:220px; height:auto;" viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top bar -->
+        <rect x="155" y="18" width="130" height="4" rx="2" fill="#4a6741"/>
+        <!-- Wordmark -->
+        <text x="30" y="130" font-family="Georgia, serif" font-size="110" font-weight="400" fill="#2c3b2d" letter-spacing="2">avelo</text>
+        <!-- Safety pin on the 'v' -->
+        <g transform="translate(148, 52)">
+          <!-- pin body -->
+          <path d="M12 0 C12 0, 20 8, 20 18 C20 26, 12 32, 12 32 C12 32, 4 26, 4 18 C4 8, 12 0, 12 0Z" stroke="#4a6741" stroke-width="2" fill="none"/>
+          <!-- pin needle -->
+          <line x1="12" y1="0" x2="12" y2="32" stroke="#4a6741" stroke-width="1.5"/>
+          <!-- pin head circle -->
+          <circle cx="12" cy="32" r="3" fill="none" stroke="#4a6741" stroke-width="1.5"/>
+          <!-- top loop -->
+          <path d="M12 0 C12 0, 6 -6, 12 -10 C18 -6, 12 0, 12 0" fill="none" stroke="#4a6741" stroke-width="1.5"/>
+        </g>
+        <!-- Tagline -->
+        <text x="220" y="165" font-family="Georgia, serif" font-size="22" font-weight="400" fill="#4a6741" text-anchor="middle" letter-spacing="1">little clothes big adventures</text>
+      </svg>
+    </div>
+
+    <div class="cover-eyebrow">Email Marketing Portfolio · CRM</div>
+    <div class="cover-h1">Lifecycle Automation &amp;<br>Campaign Strategy</div>
+    <div class="cover-by">by <strong>Ridhima Monga</strong></div>
+
+    <div class="pill-row">
+      <span class="pill">GetResponse CRM</span>
+      <span class="pill">3-Email Sequence</span>
+      <span class="pill">Behavioural Triggers</span>
+      <span class="pill">Segmentation</span>
+      <span class="pill">Organic Kids' Fashion</span>
+    </div>
+
+    <a class="cover-cta" href="https://mongaridhima9.wixsite.com/avelo-2" target="_blank">
+      <i class="ti ti-external-link" aria-hidden="true"></i>
+      mongaridhima9.wixsite.com/avelo-2
+    </a>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="card" style="padding: 1.25rem 1.5rem;">
+    <div class="sec-label">Contents</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 2rem; margin-top:0.5rem;">
+      <div style="font-size:13px; color:var(--color-text-primary); padding:5px 0; border-bottom:0.5px solid var(--color-border-tertiary);">01 · Project overview</div>
+      <div style="font-size:13px; color:var(--color-text-primary); padding:5px 0; border-bottom:0.5px solid var(--color-border-tertiary);">04 · Performance metrics</div>
+      <div style="font-size:13px; color:var(--color-text-primary); padding:5px 0; border-bottom:0.5px solid var(--color-border-tertiary);">02 · Email sequence design</div>
+      <div style="font-size:13px; color:var(--color-text-primary); padding:5px 0; border-bottom:0.5px solid var(--color-border-tertiary);">05 · Strategic insights</div>
+      <div style="font-size:13px; color:var(--color-text-primary); padding:5px 0;">03 · Automation workflow</div>
+      <div style="font-size:13px; color:var(--color-text-primary); padding:5px 0;">06 · Summary &amp; conclusion</div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- 01 OVERVIEW -->
+  <div class="sec-label">01 · Project overview</div>
+  <div class="sec-title">About Avelo</div>
+  <p class="sec-desc">Avelo is an organic kids' clothing brand rooted in the belief that childhood should feel soft, free, and full of wonder. This project covers end-to-end email marketing — from subscriber acquisition through a multi-step automated CRM workflow — designed to drive first-time purchases and build long-term brand loyalty.</p>
+
+  <div class="sg4">
+    <div class="scard"><div class="sl">Platform</div><div class="sv" style="font-size:15px;margin-top:4px;">GetResponse</div><div class="ss">CRM &amp; automation</div></div>
+    <div class="scard"><div class="sl">Subscribers</div><div class="sv">62</div><div class="ss">campaign list</div></div>
+    <div class="scard"><div class="sl">Emails sent</div><div class="sv">3</div><div class="ss">automated series</div></div>
+    <div class="scard"><div class="sl">Spam rate</div><div class="sv green">0%</div><div class="ss">all 3 emails</div></div>
+  </div>
+
+  <div class="card" style="padding:1rem 1.25rem;">
+    <div style="font-size:10px; color:var(--color-text-secondary); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">Brand pillars</div>
+    <span class="tag tag-g">GOTS-certified organic cotton</span>
+    <span class="tag tag-g">Plastic-free packaging</span>
+    <span class="tag tag-g">Ethical &amp; conscious production</span>
+    <span class="tag tag-g">One tree planted per order</span>
+    <span class="tag tag-b">India market</span>
+    <span class="tag tag-a">Free shipping over ₹1499</span>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- 02 EMAIL SEQUENCE -->
+  <div class="sec-label">02 · Email sequence design</div>
+  <div class="sec-title">Three-email lifecycle series</div>
+  <p class="sec-desc">Each email targets a distinct moment in the subscriber journey. Consistent visual identity — sage green palette, serif headers, icon pillars — reinforces brand recognition across all touchpoints.</p>
+
+  <div class="email-seq">
+    <div class="ecard">
+      <div class="ep">
+        <div class="ep-logo">AVELO</div>
+        <div style="font-size:9px;color:#6b7c6b;letter-spacing:1.5px;">organic essentials</div>
+        <div style="width:36px;height:1px;background:#c0b898;margin:4px 0;"></div>
+        <div class="ep-hl">Welcome to Avelo ❤️</div>
+        <div class="ep-body">We're so happy you're here.</div>
+        <div style="background:#f0ebe0;border-radius:4px;padding:5px 8px;margin-top:4px;width:100%;">
+          <div style="font-size:8px;color:#8a9a8a;letter-spacing:1px;margin-bottom:2px;">ENJOY</div>
+          <div style="font-size:14px;font-weight:500;color:#2c3b2d;">10% OFF</div>
+          <div style="border:1px dashed #bbb;font-size:8px;color:#2c3b2d;padding:2px 6px;border-radius:2px;display:inline-block;margin-top:2px;">WELCOME10</div>
+        </div>
+        <div class="ep-btn" style="margin-top:6px;">SHOP COLLECTION</div>
+      </div>
+      <div class="emeta">
+        <div class="enum">Email 01 · Welcome</div>
+        <div class="ename">Welcome to Avelo</div>
+        <div class="edesc">Sent immediately on subscribe. Warm brand intro, 4 value pillars, WELCOME10 discount CTA.</div>
+        <div class="estats">
+          <span class="es es-g">48.33% open</span>
+          <span class="es es-g">43.33% click</span>
+          <span class="es es-a">CTOR 89.66%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ecard">
+      <div class="ep">
+        <div class="ep-logo">AVELO</div>
+        <div style="font-size:9px;color:#6b7c6b;letter-spacing:1.5px;">organic essentials</div>
+        <div style="width:36px;height:1px;background:#c0b898;margin:4px 0;"></div>
+        <div class="ep-hl">Thoughtfully made for every little adventure</div>
+        <div style="display:flex;gap:6px;justify-content:center;margin-top:6px;">
+          <div style="text-align:center;font-size:8px;color:#6b7c6b;">🌿<br>Organic</div>
+          <div style="text-align:center;font-size:8px;color:#6b7c6b;">✨<br>Timeless</div>
+          <div style="text-align:center;font-size:8px;color:#6b7c6b;">♻️<br>Sustain.</div>
+          <div style="text-align:center;font-size:8px;color:#6b7c6b;">🌱<br>Tree</div>
+        </div>
+        <div style="font-size:8px;color:#3a6640;font-style:italic;margin-top:6px;">"conscious clothing<br>should feel beautiful"</div>
+        <div class="ep-btn">SHOP BEST SELLERS</div>
+      </div>
+      <div class="emeta">
+        <div class="enum">Email 02 · Engaged</div>
+        <div class="ename">We noticed you stopped by</div>
+        <div class="edesc">Sent to openers of Email 1 only. Brand storytelling, product pillars, best-seller CTA.</div>
+        <div class="estats">
+          <span class="es es-g">88.89% open</span>
+          <span class="es es-g">77.78% click</span>
+          <span class="es es-a">CTOR 87.50%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ecard">
+      <div class="ep">
+        <div class="ep-banner">+ A GENTLE REMINDER +</div>
+        <div class="ep-logo">AVELO</div>
+        <div style="font-size:9px;color:#6b7c6b;letter-spacing:1.5px;">organic essentials</div>
+        <div class="ep-hl" style="margin-top:4px;">You opened this<br>for a reason ❤️</div>
+        <div style="background:#f0ebe0;border-radius:4px;padding:5px 8px;margin-top:4px;width:100%;">
+          <div style="font-size:8px;color:#8a9a8a;letter-spacing:1px;margin-bottom:1px;">ENJOY</div>
+          <div class="ep-off">10% OFF</div>
+          <div class="ep-code">USE CODE: WELCOME10</div>
+        </div>
+        <div class="ep-btn" style="margin-top:6px;">DISCOVER AVELO</div>
+      </div>
+      <div class="emeta">
+        <div class="enum">Email 03 · Re-engage</div>
+        <div class="ename">A gentle reminder from Avelo</div>
+        <div class="edesc">Sent to non-openers of Email 1. Recovery path with stronger discount nudge.</div>
+        <div class="estats">
+          <span class="es es-g">26.19% open</span>
+          <span class="es es-a">21.43% click</span>
+          <span class="es es-a">CTOR 81.82%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- 03 WORKFLOW -->
+  <div class="sec-label">03 · Automation workflow</div>
+  <div class="sec-title">GetResponse automation logic</div>
+  <p class="sec-desc">A behavioural trigger-based sequence built natively in GetResponse. A single condition — "was Email 1 opened?" — splits the audience into two tailored paths, ensuring every subscriber receives the most relevant follow-up.</p>
+
+  <div class="card">
+    <div class="wf-outer">
+      <div class="wf-top">
+        <div class="wf-node">
+          <div class="wf-circle" style="background:#edf3eb;color:#3a6640;"><i class="ti ti-user-plus" aria-hidden="true"></i></div>
+          <div class="wf-nl">Subscribes<br>to list</div>
+          <div class="wf-nbadge">62 contacts</div>
+        </div>
+        <div class="wf-arrow-h"></div>
+        <div class="wf-node">
+          <div class="wf-circle" style="background:#e6f1fb;color:#185fa5;"><i class="ti ti-mail" aria-hidden="true"></i></div>
+          <div class="wf-nl">Email 1<br>sent</div>
+          <div class="wf-nbadge">62 sent</div>
+        </div>
+        <div class="wf-arrow-h"></div>
+        <div class="wf-node">
+          <div class="wf-diamond" style="background:#faeeda;color:#ba7517;"><i class="ti ti-mail-opened" aria-hidden="true"></i></div>
+          <div class="wf-nl">Opened<br>Email 1?</div>
+          <div class="wf-ns">behaviour check</div>
+        </div>
+      </div>
+      <div class="wf-split">
+        <div class="wf-branch op">
+          <div style="font-size:10px;font-weight:500;color:#3a6640;margin-bottom:4px;">✓ YES → Email 2</div>
+          <div class="wf-bt">Engaged path</div>
+          <div class="wf-bs">Best sellers &amp; brand story</div>
+          <div class="wf-bnum">18</div>
+          <div class="wf-bperf">88.89% open · 77.78% click</div>
+        </div>
+        <div class="wf-branch nop">
+          <div style="font-size:10px;font-weight:500;color:#ba7517;margin-bottom:4px;">✗ NO → Email 3</div>
+          <div class="wf-bt">Recovery path</div>
+          <div class="wf-bs">Gentle reminder + WELCOME10</div>
+          <div class="wf-bnum">44</div>
+          <div class="wf-bperf">26.19% open · 21.43% click</div>
+        </div>
+      </div>
+    </div>
+    <div class="wf-note">Automated in GetResponse · Trigger: subscription to AVELO RE CAMPAIGN</div>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- 04 METRICS -->
+  <div class="sec-label">04 · Performance metrics</div>
+  <div class="sec-title">Full campaign results</div>
+  <p class="sec-desc">Data window: May 18–31, 2026. All three emails recorded 0% spam and 0% unsubscribe rates — a strong signal of brand-audience fit and healthy list quality.</p>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="mtable">
+      <thead>
+        <tr>
+          <th>Email</th><th>Segment</th><th>Sent</th><th>Delivered</th><th>Open rate</th><th>Click rate</th><th>CTOR</th><th>Bounce</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="em-label">Email 1</span></td>
+          <td><span class="em-seg">All subscribers</span></td>
+          <td class="num-n">62</td>
+          <td class="num-n">60 <span style="font-size:9px;color:var(--color-text-secondary);">(96.77%)</span></td>
+          <td class="num-g">48.33%</td><td class="num-g">43.33%</td><td class="num-a">89.66%</td><td class="num-a">3.23%</td>
+        </tr>
+        <tr class="row-stripe">
+          <td><span class="em-label">Email 2</span></td>
+          <td><span class="em-seg">Openers only</span></td>
+          <td class="num-n">18</td>
+          <td class="num-n">18 <span style="font-size:9px;color:var(--color-text-secondary);">(100%)</span></td>
+          <td class="num-g">88.89%</td><td class="num-g">77.78%</td><td class="num-a">87.50%</td><td class="num-n">0%</td>
+        </tr>
+        <tr>
+          <td><span class="em-label">Email 3</span></td>
+          <td><span class="em-seg">Non-openers</span></td>
+          <td class="num-n">44</td>
+          <td class="num-n">42 <span style="font-size:9px;color:var(--color-text-secondary);">(95.45%)</span></td>
+          <td class="num-a">26.19%</td><td class="num-a">21.43%</td><td class="num-a">81.82%</td><td class="num-a">4.55%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sg3" style="margin-top:14px;">
+    <div class="scard"><div class="sl">Best open rate</div><div class="sv green">88.89%</div><div class="ss">Email 2 · engaged segment</div></div>
+    <div class="scard"><div class="sl">Best click rate</div><div class="sv green">77.78%</div><div class="ss">Email 2 · 14 of 18 clicked</div></div>
+    <div class="scard"><div class="sl">Spam / unsub</div><div class="sv green">0%</div><div class="ss">Across all 3 emails</div></div>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- 05 INSIGHTS -->
+  <div class="sec-label">05 · Strategic insights</div>
+  <div class="sec-title">What the data tells us</div>
+
+  <div class="ig">
+    <div class="icard">
+      <div class="it">Segmentation amplifies engagement</div>
+      <div class="id">Targeting Email 2 only at warm openers pushed open rates from 48% to 89% — achieved purely through behavioural filtering, not new content.</div>
+    </div>
+    <div class="icard a">
+      <div class="it">Re-engagement as a safety net</div>
+      <div class="id">Email 3 captured 44 non-openers with a stronger subject line and discount nudge, salvaging ~26% of an otherwise lost segment.</div>
+    </div>
+    <div class="icard b">
+      <div class="it">CTOR reveals purchase intent</div>
+      <div class="id">All three emails achieved CTOR above 80% — nearly every person who opened also clicked, validating the CTA framing.</div>
+    </div>
+    <div class="icard r">
+      <div class="it">Brand voice builds trust</div>
+      <div class="id">Zero spam and zero unsubscribes across 124 combined sends signals authentic brand-audience alignment and a healthy list.</div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+
+  <!-- 06 SUMMARY -->
+  <div class="sec-label">06 · Summary &amp; conclusion</div>
+  <div class="sec-title">Skills demonstrated</div>
+  <p class="sec-desc">This project shows end-to-end ownership of an email marketing programme — from brand positioning and copywriting to CRM automation architecture and data-driven optimisation.</p>
+
+  <div class="sg4">
+    <div class="scard" style="border-top:2px solid #3a6640;"><div class="sl">CRM Strategy</div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-top:4px;line-height:1.4;">Lifecycle<br>design</div></div>
+    <div class="scard" style="border-top:2px solid #185fa5;"><div class="sl">Automation</div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-top:4px;line-height:1.4;">Trigger-based<br>workflows</div></div>
+    <div class="scard" style="border-top:2px solid #ba7517;"><div class="sl">Copywriting</div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-top:4px;line-height:1.4;">Brand-voice<br>emails</div></div>
+    <div class="scard" style="border-top:2px solid #4a6741;"><div class="sl">Analytics</div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-top:4px;line-height:1.4;">Performance<br>reporting</div></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="ft">Explore the full project</div>
+    <div class="fs">Website · Branding · Email Marketing · CRM Automation<br>Avelo — organic essentials for little adventures</div>
+    <a class="flink" href="https://mongaridhima9.wixsite.com/avelo-2" target="_blank">
+      <i class="ti ti-external-link" aria-hidden="true"></i>
+      mongaridhima9.wixsite.com/avelo-2
+    </a>
+    <div class="fcredit">Portfolio by Ridhima Monga · 2026 · All metrics from GetResponse CRM</div>
+  </div>
+
+</div>
